@@ -41,15 +41,17 @@ HOME estimates a route from motor run times. It has no position sensing and cann
 From this directory, using the installed PlatformIO CLI:
 
 ```sh
-/Users/leo/.platformio/penv/bin/pio run -e remote
-/Users/leo/.platformio/penv/bin/pio run -e car
+pio run -e remote
+pio run -e car
 ```
+
+The [firmware workflow](.github/workflows/firmware.yml) runs both builds on pushes to `main`, pull requests, and manual dispatch. It compiles firmware without uploading to hardware.
 
 Before either upload, identify the connected chip and serial port. Both boards have appeared as `/dev/cu.usbserial-0001` at different times, so the port name alone does not identify the board. Once identified, upload only the matching environment:
 
 ```sh
-/Users/leo/.platformio/penv/bin/pio run -e remote -t upload --upload-port /dev/cu.usbserial-0001
-/Users/leo/.platformio/penv/bin/pio run -e car -t upload --upload-port /dev/cu.usbserial-0001
+pio run -e remote -t upload --upload-port /dev/cu.usbserial-0001
+pio run -e car -t upload --upload-port /dev/cu.usbserial-0001
 ```
 
 The configured remote STA MAC is `84:F3:EB:1E:2B:D4`; the car STA MAC is `CC:DB:A7:97:9B:74`. If either board is replaced, update the peer MAC in the sketches. To test, raise the wheels, check each single button and combined turn, release for STOP, then power off the remote and confirm that the wheels stop. Test HOME with a short route before using it on the floor.
